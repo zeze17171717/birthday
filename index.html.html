@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 2s ease-in-out;
+        }
+
+        /* Background States */
+        .sea-bg { background: linear-gradient(to bottom, #87CEEB 40%, #1E90FF 40%, #00008B 100%); }
+        .deep-sea-bg { background: linear-gradient(to bottom, #000033 0%, #000011 100%); }
+        .dark-bg { background: #050505; }
+
+        #scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .emoji {
+            position: absolute;
+            transition: all 2s ease-in-out;
+            user-select: none;
+        }
+
+        #island { bottom: 10%; font-size: 12rem; z-index: 1; }
+        
+        #spaceship { 
+            top: -30%; 
+            font-size: 6rem;
+            transition: top 2s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            z-index: 10; 
+        }
+
+        #bang { 
+            display: none; 
+            font-size: 8rem; 
+            top: 25%;
+            z-index: 11; 
+        }
+
+        #alien { 
+            display: none; 
+            bottom: 35%; 
+            left: 45%; 
+            font-size: 4rem;
+            z-index: 5;
+        }
+
+        #fish { 
+            display: none; 
+            bottom: -10%; 
+            right: -10%; 
+            font-size: 4rem;
+            transform: scaleX(-1); /* Flips fish to face left */
+            z-index: 6;
+        }
+
+        #house { 
+            display: none; 
+            font-size: 10rem; 
+            bottom: -50%; 
+            z-index: 4;
+        }
+
+        /* Cake and Candles */
+        #cake-container {
+            display: none;
+            position: absolute;
+            flex-direction: column;
+            align-items: center;
+            z-index: 20;
+        }
+        #candles {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 15px rgba(255, 200, 0, 1));
+            transition: filter 1s;
+            margin-bottom: -20px;
+            z-index: 21;
+        }
+        #cake { font-size: 12rem; }
+
+        /* Dialog and UI Elements */
+        .dialog {
+            position: absolute;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 30;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 3px solid #1E90FF;
+        }
+        .dialog::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            transform: translateX(-50%);
+        }
+
+        input { padding: 10px; font-size: 1.1rem; border-radius: 8px; border: 1px solid #ccc; }
+        button { 
+            padding: 10px; 
+            font-size: 1.1rem; 
+            border-radius: 8px; 
+            border: none; 
+            background: #1E90FF; 
+            color: white; 
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #00008B; }
+
+        .text-overlay {
+            position: absolute;
+            top: 15%;
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 2px 2px 5px black;
+            display: none;
+            text-align: center;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="sea-bg">
+
+<div id="scene">
+    <div id="island" class="emoji">🏝️</div>
+    <div id="spaceship" class="emoji">🛸</div>
+    <div id="bang" class="emoji">💥</div>
+    <div id="alien" class="emoji">👽</div>
+    <div id="fish" class="emoji">🐟</div>
+    <div id="house" class="emoji">🏠</div>
+
+    <div id="cake-container">
+        <div id="candles">🕯️ 🕯️ 🕯️</div>
+        <div id="cake">🎂</div>
+    </div>
+
+    <!-- First Interaction -->
+    <div id="dialog-1" class="dialog" style="bottom: 50%; right: 30%;">
+        <div style="font-weight: bold; font-size: 1.2rem;">who are u?</div>
+        <input type="text" id="username" placeholder="Enter your name">
+        <button id="btn-next-1">Continue</button>
+    </div>
+
+    <!-- Second Interaction -->
+    <div id="dialog-2" class="dialog" style="bottom: 50%; right: 30%;">
+        <div style="font-weight: bold; font-size: 1.2rem;">follow me i will take you a special place</div>
+        <button class="opt-btn">bloob</button>
+        <button class="opt-btn">a</button>
+        <button class="opt-btn">b</button>
+    </div>
+
+    <!-- Letter Elements Added Here -->
+    <div id="letter-icon" class="emoji" style="display: none; font-size: 5rem; z-index: 50; cursor: pointer; top: 60%; animation: pulse 2s infinite;">💌</div>
+    <div id="letter-content" class="dialog" style="top: 50%; left: 50%; transform: translate(-50%, -50%); bottom: auto; right: auto; width: 80%; max-width: 400px; z-index: 60; background: linear-gradient(135deg, #fff 0%, #fff0f5 100%); border: 3px solid #ff69b4;">
+        <div style="font-size: 2rem; margin-bottom: 5px;">🎉🎂🎈</div>
+        <div style="font-weight: bold; font-size: 1.4rem; color: #ff1493; margin-bottom: 10px;">Happy 19th Birthday, Wu Yong! 🥳</div>
+        <div style="font-size: 0.95rem; text-align: left; line-height: 1.5; color: #333; margin-bottom: 15px;">
+Stepping into adulthood and starting university is a massive milestone, and I couldn't be prouder of the person you are becoming! 🌟
+
+I know this new chapter comes with big changes, and there might be moments when the quiet sets in and you feel alone. But remember—even with the miles between us, you are NEVER alone. I am always right here, cheering you on and standing firmly by your side. 💖
+
+Nothing in this world is more important than your happiness, so blow out your candles, chase your dreams, and make this year unforgettable! ✨ 
+
+I hope I can be there to celebrate with you in person next time. Wish you the happiest birthday ever! 🎁🥂
+        </div>
+        <button id="btn-close-letter" style="background: #ff69b4;">Close</button>
+    </div>
+
+    <div id="overlay-text" class="text-overlay"></div>
+</div>
+
+<script>
+    const body = document.body;
+    const spaceship = document.getElementById('spaceship');
+    const bang = document.getElementById('bang');
+    const alien = document.getElementById('alien');
+    const fish = document.getElementById('fish');
+    const island = document.getElementById('island');
+    const house = document.getElementById('house');
+    const cakeContainer = document.getElementById('cake-container');
+    const candles = document.getElementById('candles');
+    const dialog1 = document.getElementById('dialog-1');
+    const dialog2 = document.getElementById('dialog-2');
+    const overlayText = document.getElementById('overlay-text');
+    
+    // New Letter Variables
+    const letterIcon = document.getElementById('letter-icon');
+    const letterContent = document.getElementById('letter-content');
+    const btnCloseLetter = document.getElementById('btn-close-letter');
+    
+    let userName = "Mr. Alien"; // Default name
+
+    // Scene 1: Spaceship Lands
+    window.onload = () => {
+        setTimeout(() => {
+            spaceship.style.top = '25%'; 
+        }, 500);
+    };
+
+    spaceship.addEventListener('transitionend', function landing(e) {
+        if(e.propertyName !== 'top') return;
+        spaceship.removeEventListener('transitionend', landing);
+
+        // Bang Effect
+        bang.style.display = 'block';
+
+        setTimeout(() => {
+            bang.style.display = 'none';
+            
+            // Scene 2: Alien emerges, Fish jumps out
+            alien.style.display = 'block';
+            fish.style.display = 'block';
+
+            // Fish walks toward alien
+            setTimeout(() => {
+                fish.style.bottom = '35%';
+                fish.style.right = '40%';
+            }, 100);
+
+            // Scene 3: Show First Dialog
+            setTimeout(() => {
+                dialog1.style.display = 'flex';
+            }, 2000);
+
+        }, 1000); // Bang lasts exactly 1 second
+    });
+
+    // Handle Name Input
+    document.getElementById('btn-next-1').addEventListener('click', () => {
+        const input = document.getElementById('username').value.trim();
+        if(input !== "") userName = input;
+        
+        dialog1.style.display = 'none';
+        
+        // Show Second Dialog immediately after
+        setTimeout(() => {
+            dialog2.style.display = 'flex';
+        }, 500);
+    });
+
+    // Handle Options (All buttons do the same thing to progress the story)
+    document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            dialog2.style.display = 'none';
+            diveIntoOcean();
+        });
+    });
+
+    // Scene 4: Dive into Ocean
+    function diveIntoOcean() {
+        body.className = 'deep-sea-bg'; // Screen goes deep blue
+        island.style.display = 'none';
+        spaceship.style.display = 'none';
+
+        // Animate them going deep down
+        alien.style.bottom = '10%';
+        fish.style.bottom = '10%';
+
+        // House appears on the ocean floor
+        house.style.display = 'block';
+        setTimeout(() => {
+            house.style.bottom = '5%';
+        }, 100);
+
+        // They enter the house and screen goes dark
+        setTimeout(() => {
+            alien.style.display = 'none';
+            fish.style.display = 'none';
+            house.style.display = 'none';
+            
+            body.className = 'dark-bg'; // Total darkness
+            
+            setTimeout(showCake, 1500);
+        }, 3500);
+    }
+
+    // Scene 5: Cake and Countdown
+    function showCake() {
+        cakeContainer.style.display = 'flex';
+        overlayText.style.display = 'block';
+        
+        let count = 3;
+        overlayText.innerHTML = `make a wish<br><br>${count}`;
+
+        let countdownTimer = setInterval(() => {
+            count--;
+            if (count > 0) {
+                overlayText.innerHTML = `make a wish<br><br>${count}`;
+            } else {
+                clearInterval(countdownTimer);
+                // Final message
+                overlayText.innerHTML = `happy birthday ${userName}!`;
+                blowOutCandles();
+            }
+        }, 1000);
+    }
+
+    // Scene 6: Blow out candles one by one
+    function blowOutCandles() {
+        const candleStates = ['🕯️ 🕯️', '🕯️', '']; // Removes one candle at a time
+        let step = 0;
+        
+        let blowInterval = setInterval(() => {
+            if (step >= candleStates.length) {
+                clearInterval(blowInterval);
+                // Turn off the glowing light effect completely
+                candles.style.filter = 'drop-shadow(0 0 0px rgba(255, 200, 0, 0))';
+                
+                // ADDED: Show the letter 1.5 seconds after everything finishes!
+                setTimeout(() => {
+                    letterIcon.style.display = 'block';
+                }, 1500);
+
+            } else {
+                candles.innerText = candleStates[step];
+                step++;
+            }
+        }, 800); // 0.8 seconds between each candle blowing out
+    }
+
+    // Letter Interactions
+    letterIcon.addEventListener('click', () => {
+        letterContent.style.display = 'flex';
+    });
+
+    btnCloseLetter.addEventListener('click', () => {
+        letterContent.style.display = 'none';
+    });
+
+</script>
+</body>
+</html>
